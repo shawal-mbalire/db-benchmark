@@ -1,0 +1,5 @@
+# Results Directory
+
+Benchmark results will be saved here as markdown files with timestamps.
+
+Example: `benchmark-2026-01-19T15-30-45.md`

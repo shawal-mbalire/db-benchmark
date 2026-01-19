@@ -1,0 +1,64 @@
+# Database Benchmark Configuration
+# Customize benchmark parameters for enterprise testing
+
+[benchmark]
+# Number of records to insert (scale up for enterprise testing)
+record_count = 100000
+# Batch size for bulk inserts
+batch_size = 1000
+# Number of warmup runs before actual benchmark
+warmup_runs = 2
+# Number of benchmark iterations (for statistical accuracy)
+iterations = 3
+# Vector dimension for AI/ML benchmarks
+vector_dim = 1536
+
+[databases]
+# Enable/disable specific databases
+postgres = true
+mysql = true
+mongodb = true
+redis = true
+duckdb = true
+
+[postgres]
+host = "localhost"
+port = 5432
+user = "bench"
+password = "benchpass"
+database = "benchmark"
+# Connection pool size
+pool_size = 10
+
+[mysql]
+host = "localhost"
+port = 3306
+user = "bench"
+password = "benchpass"
+database = "benchmark"
+pool_size = 10
+
+[mongodb]
+host = "localhost"
+port = 27017
+user = "bench"
+password = "benchpass"
+database = "benchmark"
+
+[redis]
+host = "localhost"
+port = 6379
+database = 0
+
+[duckdb]
+database_file = "benchmark.duckdb"
+
+[reporting]
+# Output format: markdown, json, csv, html
+formats = ["markdown", "json"]
+# Include system metrics (CPU, memory)
+include_system_metrics = true
+# Generate comparison charts
+generate_charts = true
+# Save detailed logs
+save_logs = true
